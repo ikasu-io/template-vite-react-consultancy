@@ -1,3 +1,4 @@
+import { SectionHead } from '@/components/SectionHead'
 import { team } from '@/data/team'
 
 function initials(name: string) {
@@ -9,20 +10,22 @@ function initials(name: string) {
 
 export function Team() {
   return (
-    <section id="team" aria-labelledby="team-heading" className="border-t py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:px-8">
-        <div>
-          <h2 id="team-heading" className="font-serif text-5xl leading-none sm:text-6xl">
-            Eleven people, <em>one room</em>
-          </h2>
-          <p className="mt-5 text-lg text-muted-foreground">
-            Researchers, designers, engineers and a data person, in one studio by the canal. The people you meet in
-            the first conversation are the people who do the work.
-          </p>
-        </div>
-        <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+    <section id="team" aria-labelledby="team-heading" className="pb-24 sm:pb-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHead
+          index="04"
+          label="Team"
+          id="team-heading"
+          title={
+            <>
+              Eleven people, <em>one room</em>
+            </>
+          }
+          intro="Researchers, designers, engineers and a data person, in one studio by the canal. The people you meet in the first conversation are the people who do the work."
+        />
+        <ul className="mt-14 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((person, i) => (
-            <li key={person.name} className="flex gap-5">
+            <li key={person.name} className="flex gap-5 border-t py-8">
               <span
                 aria-hidden="true"
                 className={`flex size-16 shrink-0 items-center justify-center rounded-full font-serif text-2xl ${

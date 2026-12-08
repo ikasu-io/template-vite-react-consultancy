@@ -7,7 +7,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="bg-ink py-24 text-paper sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 id="contact-heading" className="max-w-4xl font-serif text-[clamp(3rem,8vw,7rem)] leading-[0.95]">
+        <h2 id="contact-heading" className="max-w-4xl font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.08] tracking-[-0.02em]">
           Got a service people <em className="text-peach">complain about?</em>
         </h2>
         <p className="mt-8 max-w-xl text-lg text-paper/70">

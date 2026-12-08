@@ -1,29 +1,30 @@
 import { Check } from 'lucide-react'
 
+import { SectionHead } from '@/components/SectionHead'
 import { services } from '@/data/services'
 
 export function Services() {
   return (
     <section id="services" aria-labelledby="services-heading" className="bg-ink py-24 text-paper sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2 id="services-heading" className="font-serif text-5xl leading-none sm:text-6xl">
-            What we do
-          </h2>
-          <p className="mt-5 text-lg text-paper/70">
-            Four things, usually in this order. You can hire us for one of them, but they work best together.
-          </p>
-        </div>
-        <ol className="mt-14 grid gap-px overflow-hidden rounded-xl border border-paper/15 bg-paper/15 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHead
+          dark
+          index="02"
+          label="Services"
+          id="services-heading"
+          title="What we do"
+          intro="Four things, usually in this order. You can hire us for one of them, but they work best together."
+        />
+        <ol className="mt-16 grid gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, i) => (
-            <li key={service.title} className="flex flex-col gap-4 bg-ink p-7">
-              <div className="flex items-center justify-between">
-                <service.icon className="size-7 text-peach" aria-hidden="true" />
-                <span className="font-serif text-xl text-paper/50">0{i + 1}</span>
-              </div>
-              <h3 className="text-xl font-semibold">{service.title}</h3>
-              <p className="text-paper/70">{service.text}</p>
-              <ul className="mt-auto space-y-2 pt-4 text-sm">
+            <li key={service.title} className="group flex flex-col border-paper/20 sm:px-6 sm:first:pl-0 lg:border-l lg:first:border-l-0">
+              <p className="font-serif text-5xl leading-none text-paper/45 transition-colors group-hover:text-peach">0{i + 1}</p>
+              <h3 className="mt-8 flex items-center gap-3 text-xl font-semibold">
+                <service.icon className="size-5 text-peach" aria-hidden="true" />
+                {service.title}
+              </h3>
+              <p className="mt-3 text-paper/75">{service.text}</p>
+              <ul className="mt-auto space-y-2 border-t border-paper/20 pt-5 text-sm text-paper/85 sm:mt-8">
                 {service.includes.map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Check className="size-4 text-peach" aria-hidden="true" /> {item}

@@ -1,7 +1,24 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/geist';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
+
+/* Source Serif 4, display cut. The files in assets/fonts are the Latin
+   subset from Fontsource with the optical size fixed at 60 (the display
+   design) and weights 300–700 kept: about 45 KB each instead of 125 KB for
+   the full optical-size range. Licence: assets/fonts/OFL.txt. */
+@font-face {
+  font-family: 'Source Serif 4 Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('./assets/fonts/source-serif-4-display-latin-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Source Serif 4 Display';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('./assets/fonts/source-serif-4-display-latin-italic.woff2') format('woff2-variations');
+}
 
 /* Brand colours. The shadcn/ui components read the semantic names below
    (background, primary, muted …); change a colour here and every
@@ -49,7 +66,7 @@
   --color-stone: var(--stone);
 
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-serif: 'Source Serif 4 Display', ui-serif, Georgia, serif;
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -85,6 +102,10 @@
     color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+  /* A touch lighter than regular reads finer at display sizes. */
+  .font-serif {
+    font-weight: 360;
   }
   ::selection {
     background: var(--peach);
